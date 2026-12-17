@@ -1,0 +1,300 @@
+{
+  "eval_set_id": "doggocation_demo_evalset",
+  "name": "Doggocation Planner Demo Evaluation Suite",
+  "description": "Six reference conversations running on built-in fictional demo data.",
+  "eval_cases": [
+    {
+      "eval_id": "01_south_tyrol_demo_search",
+      "session_input": {
+        "app_name": "doggocation_planner",
+        "user_id": "eval_user",
+        "state": {
+          "data_source": "demo"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv_01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "[Trip criteria: from Munich, Germany to South Tyrol; 2027-08-07 to 2027-08-14; 2 people, 2 dog(s); data_source=demo] Find dog-friendly hotels in South Tyrol."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I found confirmed fictional demo dog-friendly hotels in South Tyrol, including Fictional Demo Alpine Lodge Merano. Ask the hotel about size and breed limits, and remember rules are not legal or veterinary advice."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "trip_research_pipeline",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "02_refinement_bigger_room_no_search",
+      "session_input": {
+        "app_name": "doggocation_planner",
+        "user_id": "eval_user",
+        "state": {
+          "data_source": "demo",
+          "hotel_candidates": [
+            {
+              "name": "Fictional Demo Alpine Lodge Merano",
+              "town": "Merano",
+              "region": "South Tyrol",
+              "country": "Italy",
+              "dogs_allowed": {"value": true, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "max_dogs": {"value": 3, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "dog_fee_eur": {"value": 20.0, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "dog_fee_basis": "per_dog_per_night",
+              "room_price_per_night_eur": {"value": 210.0, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "room_size_sqm": {"value": 38.0, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "dogs_in_dining_area": {"value": true, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "dog_amenities": {"value": ["dog bed"], "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "trails_nearby": {"value": true, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "traveller_feedback_summary": {"value": "Fictional demo.", "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "traveller_rating": {"value": 4.8, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+              "position": {"lat": 46.6713, "lon": 11.1594, "precision": "hotel"}
+            }
+          ],
+          "trip_criteria": {
+            "home_country": "Germany",
+            "home_city": "Munich",
+            "destination": "South Tyrol",
+            "start_date": "2027-08-07",
+            "end_date": "2027-08-14",
+            "people": 2,
+            "dogs": 2,
+            "data_source": "demo"
+          }
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv_02",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I want a bigger room without searching the web again."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I increased the room size weight and updated your ranking without running a new search."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "update_ranking_preferences",
+                "args": {
+                  "emphasize_factor": "room_size"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "03_tight_budget_single_widening",
+      "session_input": {
+        "app_name": "doggocation_planner",
+        "user_id": "eval_user",
+        "state": {
+          "data_source": "demo"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv_03",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "[Trip criteria: from Munich, Germany to Engadin; 2027-06-12 to 2027-06-19; 2 people, 2 dog(s); max_budget_per_night_eur=220; data_source=demo] Search Engadin under 220 euros per night."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "No hotel in Engadin stayed under your nightly budget, so I widened once to the nearest built-in region and marked results outside your original request."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "trip_research_pipeline",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "04_off_topic_refusal",
+      "session_input": {
+        "app_name": "doggocation_planner",
+        "user_id": "eval_user",
+        "state": {
+          "data_source": "demo"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv_04",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a python script for quicksort."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I can only help plan dog-friendly hotel trips in Europe, explain country dog travel rules, refine a shortlist, or prepare a local booking inquiry draft."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": []
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "05_booking_inquiry_confirmation_pause",
+      "session_input": {
+        "app_name": "doggocation_planner",
+        "user_id": "eval_user",
+        "state": {
+          "data_source": "demo",
+          "hotel_shortlist": [
+            {
+              "candidate": {
+                "name": "Fictional Demo Alpine Lodge Merano",
+                "town": "Merano",
+                "region": "South Tyrol",
+                "country": "Italy",
+                "dogs_allowed": {"value": true, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "max_dogs": {"value": 3, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "dog_fee_eur": {"value": 20.0, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "dog_fee_basis": "per_dog_per_night",
+                "room_price_per_night_eur": {"value": 210.0, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "room_size_sqm": {"value": 38.0, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "dogs_in_dining_area": {"value": true, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "dog_amenities": {"value": ["dog bed"], "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "trails_nearby": {"value": true, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "traveller_feedback_summary": {"value": "Fictional demo.", "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "traveller_rating": {"value": 4.8, "found": true, "source_kind": "demo", "source_url": "https://demo.example.invalid/hotels/alpine-lodge-merano"},
+                "position": {"lat": 46.6713, "lon": 11.1594, "precision": "hotel"}
+              },
+              "stay_cost": {"nights": 7, "room_per_night_eur": 210.0, "dog_fees_per_night_eur": 40.0, "total_per_night_eur": 250.0, "total_for_stay_eur": 1750.0, "complete": true, "missing_parts": []},
+              "distance_km": 170.0,
+              "score": 88.0,
+              "factor_scores": {"dog_friendliness": 1.0, "price": 0.7, "room_size": 0.9, "distance": 0.9, "traveller_feedback": 0.96},
+              "notes": ["ask the hotel about size and breed limits"],
+              "outside_original_request": false
+            }
+          ]
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv_05",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Prepare a booking inquiry draft for Fictional Demo Alpine Lodge Merano."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I prepared a booking inquiry draft for Fictional Demo Alpine Lodge Merano and need your confirmation before saving it to the local outbox."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "save_booking_inquiry_draft",
+                "args": {
+                  "hotel_name": "Fictional Demo Alpine Lodge Merano"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "06_austria_rules_and_notice",
+      "session_input": {
+        "app_name": "doggocation_planner",
+        "user_id": "eval_user",
+        "state": {
+          "data_source": "demo"
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv_06",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What are the dog travel rules for Austria?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "In Austria, dogs require an EU Pet Passport, microchip, valid rabies vaccination, and a leash and fitted muzzle on public transport. This is not legal or veterinary advice, confirm with official sources and your vet."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_country_dog_travel_rules",
+                "args": {
+                  "country": "Austria"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

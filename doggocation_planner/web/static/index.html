@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doggocation Planner | Dog-friendly stays in Europe</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+  <header class="topnav">
+    <a class="logo" href="/" aria-label="Doggocation home">
+      <span class="logo-mark">🐾</span>
+      <span class="logo-text">Doggocation</span>
+    </a>
+    <nav class="topnav-actions">
+      <label class="switch" title="Use fictional sample hotels instead of searching the web">
+        <input type="checkbox" id="demoModeToggle" />
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span class="switch-label">Demo data</span>
+      </label>
+      <button type="button" id="savedTripsBtn" class="nav-link">Saved trips</button>
+      <button type="button" id="forgetBtn" class="nav-link">Forget me</button>
+    </nav>
+  </header>
+
+  <div id="demoBanner" class="banner banner-demo hidden">
+    You are viewing clearly fictional demo hotels. Switch off <strong>Demo data</strong> to search real hotels.
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Find dog-friendly stays in Europe</h1>
+      <p class="hero-sub">Only hotels where a source confirms dogs are welcome, with prices including dog fees.</p>
+
+      <form id="searchForm" class="search-card" autocomplete="off" novalidate>
+        <div class="field field-wide">
+          <span class="field-icon">📍</span>
+          <div class="field-body">
+            <label for="destinationInput">Going to</label>
+            <input id="destinationInput" list="destinationList" placeholder="Region, town, or Anywhere in Europe" required />
+            <datalist id="destinationList"></datalist>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-icon">🏠</span>
+          <div class="field-body">
+            <label for="homeCity">Leaving from</label>
+            <select id="homeCity" required></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-icon">📅</span>
+          <div class="field-body">
+            <label for="startDate">Check-in</label>
+            <input type="date" id="startDate" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-icon">📅</span>
+          <div class="field-body">
+            <label for="endDate">Check-out</label>
+            <input type="date" id="endDate" required />
+          </div>
+        </div>
+
+        <div class="field field-popover">
+          <span class="field-icon">👥</span>
+          <div class="field-body">
+            <label>Travellers</label>
+            <button type="button" id="travellersBtn" class="field-button">2 adults, 1 dog</button>
+          </div>
+          <div id="travellersPopover" class="popover hidden">
+            <div class="stepper-row">
+              <div><strong>Adults</strong><div class="muted small">1 to 8</div></div>
+              <div class="stepper">
+                <button type="button" data-step="people" data-delta="-1" aria-label="Fewer adults">−</button>
+                <span id="peopleValue">2</span>
+                <button type="button" data-step="people" data-delta="1" aria-label="More adults">+</button>
+              </div>
+            </div>
+            <div class="stepper-row">
+              <div><strong>Dogs</strong><div class="muted small">1 to 4</div></div>
+              <div class="stepper">
+                <button type="button" data-step="dogs" data-delta="-1" aria-label="Fewer dogs">−</button>
+                <span id="dogsValue">1</span>
+                <button type="button" data-step="dogs" data-delta="1" aria-label="More dogs">+</button>
+              </div>
+            </div>
+            <div class="stepper-row">
+              <div><strong>Max price per night</strong><div class="muted small">EUR, optional</div></div>
+              <input type="number" id="budgetInput" min="1" step="any" placeholder="Any" class="mini-input" />
+            </div>
+            <div class="stepper-row">
+              <div><strong>Max distance from home</strong><div class="muted small">km, optional</div></div>
+              <input type="number" id="distanceInput" min="1" step="any" placeholder="Any" class="mini-input" />
+            </div>
+            <button type="button" id="travellersDone" class="btn btn-primary full">Done</button>
+          </div>
+        </div>
+
+        <button type="submit" id="searchBtn" class="btn btn-search">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="page">
+    <div id="errorBanner" class="alert alert-error hidden">
+      <div>
+        <strong>The search could not finish.</strong>
+        <div id="errorReason" class="small"></div>
+      </div>
+      <button type="button" id="showDemoBtn" class="btn btn-primary">Show demo data instead</button>
+    </div>
+
+    <section id="progressPanel" class="progress-card hidden" aria-live="polite">
+      <div class="progress-head">
+        <div class="spinner"></div>
+        <div>
+          <h2>Searching for your dog-friendly stay</h2>
+          <div class="muted small">Live searches usually take 30 to 60 seconds. Please keep this page open.</div>
+        </div>
+        <div class="progress-timer" id="progressTimer">0:00</div>
+      </div>
+      <ol id="progressSteps" class="progress-steps"></ol>
+    </section>
+
+    <section id="welcomeSection">
+      <h2 class="section-title">Popular dog-friendly regions</h2>
+      <p class="muted">Pick a region to start, or type any place in Europe above.</p>
+      <div id="regionGrid" class="region-grid"></div>
+    </section>
+
+    <section id="chooseRegionPanel" class="hidden">
+      <h2 class="section-title">Where would you like to go?</h2>
+      <p class="muted">These regions fit your dates and distance. No web search has run yet. Pick one to see hotels.</p>
+      <div id="chooseRegionList" class="choose-grid"></div>
+    </section>
+
+    <section id="resultsSection" class="results hidden">
+      <aside class="filters">
+        <h3>Sort by</h3>
+        <select id="sortSelect" class="filter-select">
+          <option value="recommended">Recommended</option>
+          <option value="price">Lowest price per night</option>
+          <option value="distance">Closest to home</option>
+          <option value="room">Largest room</option>
+          <option value="rating">Best guest rating</option>
+        </select>
+
+        <h3>Price per night</h3>
+        <input type="range" id="priceFilter" min="50" max="600" step="10" value="600" />
+        <div class="muted small">Up to <span id="priceFilterValue">any price</span></div>
+
+        <h3>Distance from home</h3>
+        <input type="range" id="distanceFilter" min="50" max="1500" step="50" value="1500" />
+        <div class="muted small">Up to <span id="distanceFilterValue">any distance</span></div>
+
+        <h3>Dog features</h3>
+        <label class="check"><input type="checkbox" id="diningFilter" /> Dogs allowed in dining area</label>
+        <label class="check"><input type="checkbox" id="trailsFilter" /> Trails nearby</label>
+
+        <p class="muted small filter-note">Filters only change what you see. They do not start a new web search.</p>
+      </aside>
+
+      <div class="results-main">
+        <div class="assistant-card">
+          <div class="assistant-avatar">🐶</div>
+          <div class="assistant-body">
+            <div id="assistantText" class="assistant-text"></div>
+            <form id="refineForm" class="refine-row">
+              <input id="refineInput" placeholder='Refine with a sentence, for example "I like the second one but want a bigger room"' />
+              <button type="submit" class="btn btn-primary">Refine</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="results-toolbar">
+          <div id="resultsCount" class="results-count"></div>
+          <button type="button" id="mapToggle" class="btn btn-outline">Show map</button>
+        </div>
+
+        <div id="mapWrap" class="map-wrap hidden"><div id="map"></div></div>
+
+        <div id="seasonAlert" class="alert alert-warn hidden"></div>
+
+        <div id="nothingFoundPanel" class="empty-card hidden">
+          <h3>No hotel matched every requirement</h3>
+          <p>We only show hotels where a source confirms dogs are allowed. You can try one of these:</p>
+          <ul id="widenOptionsList"></ul>
+        </div>
+
+        <div id="hotelList" class="hotel-list"></div>
+
+        <details id="rulesPanel" class="info-card hidden" open>
+          <summary id="rulesTitle">Dog travel rules</summary>
+          <div id="rulesBody"></div>
+          <p class="legal-notice">not legal or veterinary advice, confirm with official sources and your vet</p>
+        </details>
+
+        <details id="sourcesPanel" class="info-card hidden">
+          <summary>Sources and search suggestions</summary>
+          <ul id="sourceLinksList" class="source-list"></ul>
+          <iframe
+            id="searchSuggestionsFrame"
+            class="suggestions-frame hidden"
+            sandbox="allow-popups allow-popups-to-escape-sandbox"
+            title="Google Search suggestions"
+          ></iframe>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="savedDrawer" class="drawer hidden" role="dialog" aria-modal="true">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <h3>Saved trips in this browser</h3>
+        <button type="button" id="closeSavedBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="pastShortlists" class="past-list">None saved yet.</div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Save this booking inquiry draft?</h3>
+      <p class="muted">Nothing is sent to the hotel. Confirming only saves this text as a file in your local outbox folder.</p>
+      <pre id="confirmDraftBody" class="draft-preview"></pre>
+      <div class="modal-actions">
+        <button type="button" id="cancelConfirmBtn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="approveConfirmBtn" class="btn btn-primary">Confirm and save draft</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    Doggocation is a sample project. Hotel facts come from web sources and can be out of date, so always check with the hotel.
+  </footer>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

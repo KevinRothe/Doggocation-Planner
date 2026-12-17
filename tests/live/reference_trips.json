@@ -1,0 +1,62 @@
+[
+  {
+    "id": "trip_1_south_tyrol_peak",
+    "home_country": "Germany",
+    "home_city": "Munich",
+    "destination": "South Tyrol",
+    "start_date": "2027-08-07",
+    "end_date": "2027-08-14",
+    "people": 2,
+    "dogs": 2,
+    "max_budget_per_night_eur": null,
+    "max_distance_km": null
+  },
+  {
+    "id": "trip_2_tyrol_winter_budget",
+    "home_country": "Germany",
+    "home_city": "Munich",
+    "destination": "Tyrol",
+    "start_date": "2027-02-13",
+    "end_date": "2027-02-20",
+    "people": 2,
+    "dogs": 1,
+    "max_budget_per_night_eur": 250.0,
+    "max_distance_km": null
+  },
+  {
+    "id": "trip_3_istria_two_dogs",
+    "home_country": "Austria",
+    "home_city": "Vienna",
+    "destination": "Istria",
+    "start_date": "2027-06-12",
+    "end_date": "2027-06-19",
+    "people": 2,
+    "dogs": 2,
+    "max_budget_per_night_eur": null,
+    "max_distance_km": null
+  },
+  {
+    "id": "trip_4_bohemian_switzerland_budget",
+    "home_country": "Germany",
+    "home_city": "Berlin",
+    "destination": "Bohemian Switzerland",
+    "start_date": "2027-09-18",
+    "end_date": "2027-09-25",
+    "people": 2,
+    "dogs": 1,
+    "max_budget_per_night_eur": 180.0,
+    "max_distance_km": null
+  },
+  {
+    "id": "trip_5_lake_garda_distance_cap",
+    "home_country": "Switzerland",
+    "home_city": "Zurich",
+    "destination": "Lake Garda",
+    "start_date": "2027-05-15",
+    "end_date": "2027-05-22",
+    "people": 2,
+    "dogs": 2,
+    "max_budget_per_night_eur": null,
+    "max_distance_km": 400.0
+  }
+]

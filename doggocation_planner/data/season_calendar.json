@@ -1,0 +1,63 @@
+[
+  {
+    "country_code": "IT",
+    "region_ids": ["south-tyrol", "lake-garda"],
+    "peak_periods": [
+      {"start_mmdd": "07-15", "end_mmdd": "08-31", "label": "High summer Ferragosto holiday", "reason": "Peak Italian and German school holidays bring hot lakeside temperatures and higher hotel prices."},
+      {"start_mmdd": "12-20", "end_mmdd": "01-06", "label": "Christmas and New Year ski peak", "reason": "Alpine valleys book out quickly over year-end holidays."}
+    ],
+    "off_peak_months": "May, June, September, and October offer cooler hiking weather and calmer trails."
+  },
+  {
+    "country_code": "AT",
+    "region_ids": ["tyrol", "salzburg-region", "carinthia"],
+    "peak_periods": [
+      {"start_mmdd": "07-05", "end_mmdd": "08-31", "label": "Summer school holiday peak", "reason": "Lakes and cable cars are busy and summer tariffs apply."},
+      {"start_mmdd": "02-01", "end_mmdd": "02-28", "label": "February winter ski holiday", "reason": "European mid-term ski weeks increase demand and rates in Tyrol and Salzburg."}
+    ],
+    "off_peak_months": "May, June, and late September through October are much quieter for mountain walks."
+  },
+  {
+    "country_code": "DE",
+    "region_ids": ["bavarian-alps"],
+    "peak_periods": [
+      {"start_mmdd": "07-25", "end_mmdd": "09-10", "label": "Bavarian summer holiday peak", "reason": "Bavarian and neighboring school holidays fill lakefront and mountain hotels."},
+      {"start_mmdd": "12-22", "end_mmdd": "01-06", "label": "Christmas and New Year peak", "reason": "Winter holiday bookings raise minimum stay requirements."}
+    ],
+    "off_peak_months": "May, early July, and October offer good availability and mild valley walks."
+  },
+  {
+    "country_code": "CH",
+    "region_ids": ["engadin"],
+    "peak_periods": [
+      {"start_mmdd": "07-10", "end_mmdd": "08-20", "label": "Swiss summer alpine peak", "reason": "Summer hikers seek high-valley coolness during European heatwaves."},
+      {"start_mmdd": "12-20", "end_mmdd": "03-10", "label": "Winter Engadin ski season", "reason": "Winter sports events and school holidays drive peak rates."}
+    ],
+    "off_peak_months": "June and September are calmer and pleasant before early snow."
+  },
+  {
+    "country_code": "SI",
+    "region_ids": ["julian-alps", "slovenian-coast"],
+    "peak_periods": [
+      {"start_mmdd": "07-15", "end_mmdd": "08-25", "label": "Mid-summer lakeside and coast peak", "reason": "Bled, Bohinj, and Piran see peak summer visitors in late July and August."}
+    ],
+    "off_peak_months": "May, early June, and September remain warm along the coast and peaceful in the Julian Alps."
+  },
+  {
+    "country_code": "CZ",
+    "region_ids": ["bohemian-switzerland", "giant-mountains"],
+    "peak_periods": [
+      {"start_mmdd": "07-01", "end_mmdd": "08-31", "label": "Czech summer holiday period", "reason": "Main summer hiking weekends around sandstone gorges see higher footfall."},
+      {"start_mmdd": "01-15", "end_mmdd": "02-28", "label": "Winter ridge ski season", "reason": "Giant Mountains ski resorts experience higher occupancy in Jan and Feb."}
+    ],
+    "off_peak_months": "May, June, and September have comfortable temperatures and light weekday crowds."
+  },
+  {
+    "country_code": "HR",
+    "region_ids": ["istria", "kvarner"],
+    "peak_periods": [
+      {"start_mmdd": "07-01", "end_mmdd": "08-31", "label": "Adriatic high summer peak", "reason": "High daytime heat (30C+) and peak coastal crowds make midday walks harder for dogs."}
+    ],
+    "off_peak_months": "May, early June, and September to early October provide warm sea water and comfortable dog weather."
+  }
+]

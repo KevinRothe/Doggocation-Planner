@@ -1,0 +1,79 @@
+[
+  {
+    "country": "Italy",
+    "country_code": "IT",
+    "summary": "EU Pet Passport, microchip, and valid rabies vaccination required. Owners must always carry a leash (max 1.5 m in urban areas) and a muzzle in case requested on transport or in crowded venues.",
+    "entry_requirements": "Microchip, EU Pet Passport, and rabies vaccination at least 21 days old for primary shots.",
+    "public_transport_rules": "Small dogs in carriers often travel free or on a reduced fare; larger dogs need a ticket, leash, and fitted muzzle on trains, buses, and cable cars.",
+    "muzzle_and_leash_rules": "Urban leash limit 1.5 m; carry a muzzle at all times in public spaces and wear it on cable cars or busy transit.",
+    "health_and_parasites": "Around Lake Garda and southern valleys, ask your vet about sandfly (leishmaniasis), heartworm, and Mediterranean tick prevention.",
+    "official_url": "https://food.ec.europa.eu/animals/movement-pets/eu-countries-specific-information_en",
+    "last_reviewed": "2026-12-17"
+  },
+  {
+    "country": "Austria",
+    "country_code": "AT",
+    "summary": "EU Pet Passport and rabies vaccination required. Public transport and alpine cable cars generally require both a leash and a bite-proof muzzle.",
+    "entry_requirements": "Microchip, EU Pet Passport, and valid rabies vaccination.",
+    "public_transport_rules": "OEBb trains, city buses, trams, and mountain lifts require a leash and a fitted muzzle (unless inside a closed carrier) plus a half-price/dog ticket.",
+    "muzzle_and_leash_rules": "Regional rules vary by federal state (e.g., Vienna and Tyrol); carrying both a leash and a muzzle everywhere is standard practice.",
+    "health_and_parasites": "TBE/tick protection and summer alpine heat hydration checks are advisable.",
+    "official_url": "https://www.oesterreich.gv.at/en/themen/reisen_und_auswandern/reisen_mit_tieren",
+    "last_reviewed": "2026-12-17"
+  },
+  {
+    "country": "Germany",
+    "country_code": "DE",
+    "summary": "EU Pet Passport and rabies vaccination required for entry. Federal Dangerous Dogs import restrictions apply to listed breeds; train travel follows Deutsche Bahn leash/muzzle rules.",
+    "entry_requirements": "Microchip, EU Pet Passport, valid rabies vaccination, and import restrictions on certain listed fighting breeds.",
+    "public_transport_rules": "Small dogs inside closed carriers travel free on Deutsche Bahn; larger dogs need a leash, muzzle, and child-fare ticket.",
+    "muzzle_and_leash_rules": "Nature reserves, Bavarian alpine pastures with cattle, and spring wildlife breeding seasons enforce leash mandates.",
+    "health_and_parasites": "Standard tick prevention across Bavaria and southern forests.",
+    "official_url": "https://www.bmel.de/EN/topics/animals/pets-and-zoo-animals/pets-entry-regulation.html",
+    "last_reviewed": "2026-12-17"
+  },
+  {
+    "country": "Switzerland",
+    "country_code": "CH",
+    "summary": "Non-EU Schengen rules align closely with EU Pet Passport, microchip, and valid rabies shot. Certain cantons restrict listed breeds; SBB trains charge half-fare for dogs over 30 cm shoulder height.",
+    "entry_requirements": "Microchip, rabies vaccination (21 days wait if primary), and pet passport; banned or restricted breeds cannot enter some cantons.",
+    "public_transport_rules": "Dogs under 30 cm in a carrier ride free on SBB trains and PostBus; larger dogs require a second-class half-fare ticket and leash (muzzle required on some mountain railways).",
+    "muzzle_and_leash_rules": "Cantons set local leash seasons in forests (typically April to July) and wildlife zones.",
+    "health_and_parasites": "Ticks in lower valleys; babesiosis and alpine pasture livestock etiquette (keep away from cows).",
+    "official_url": "https://www.blv.admin.ch/blv/en/home/tiere/reisen-mit-heimtieren.html",
+    "last_reviewed": "2026-12-17"
+  },
+  {
+    "country": "Slovenia",
+    "country_code": "SI",
+    "summary": "Standard EU Pet Passport, microchip, and valid rabies vaccination apply. Dogs are widely accepted outdoors and on coastal promenades when leashed.",
+    "entry_requirements": "Microchip, EU Pet Passport, and valid rabies vaccination.",
+    "public_transport_rules": "Slovenske Zeleznice trains require a leash, muzzle for larger dogs (carriers for small dogs), and a reduced dog fare; some regional buses only permit small dogs in carriers.",
+    "muzzle_and_leash_rules": "Leash required in public spaces and Triglav National Park; keep a muzzle in your daypack for transit and cable cars.",
+    "health_and_parasites": "Ticks in Julian Alps and sandfly/heartworm precautions along the Adriatic coast.",
+    "official_url": "https://www.gov.si/en/topics/travelling-with-pets/",
+    "last_reviewed": "2026-12-17"
+  },
+  {
+    "country": "Czech Republic",
+    "country_code": "CZ",
+    "summary": "EU Pet Passport, microchip, and valid rabies vaccination required. Very dog-friendly railways and hiking culture, with muzzles required on public transit.",
+    "entry_requirements": "Microchip, EU Pet Passport, and valid rabies vaccination.",
+    "public_transport_rules": "Czech Railways (CD) and Prague/regional transit accept dogs on a leash with a muzzle (or in a closed carrier) for a small dog fare.",
+    "muzzle_and_leash_rules": "Bohemian Switzerland and Krkonose (Giant Mountains) national parks require dogs on a leash at all times.",
+    "health_and_parasites": "High tick density in woodland gorges; ask your vet about tick-borne encephalitis and Lyme prevention.",
+    "official_url": "https://www.svscr.cz/cestovani-se-zviraty-v-zajmovem-chovu/",
+    "last_reviewed": "2026-12-17"
+  },
+  {
+    "country": "Croatia",
+    "country_code": "HR",
+    "summary": "EU Pet Passport, microchip, and valid rabies vaccination required. Restrictions exist for unregistered bull-type terriers without FCI pedigree papers.",
+    "entry_requirements": "Microchip, EU Pet Passport, valid rabies shot, and pedigree restriction on unlisted pit bull / bull-type dogs.",
+    "public_transport_rules": "Jadrolinija ferries permit leashed/muzzled dogs on outdoor decks (or in kennels/carriers in lounges); city trams and HZ trains require leash and muzzle (bus carriers vary by operator).",
+    "muzzle_and_leash_rules": "Leash required in urban areas; use only marked dog beaches rather than regular municipal swimming beaches.",
+    "health_and_parasites": "Mediterranean sandfly (leishmaniasis), heartworm, and coastal tick prophylaxis strongly recommended.",
+    "official_url": "https://veterinarstvo.hr/en/pet-travel/",
+    "last_reviewed": "2026-12-17"
+  }
+]

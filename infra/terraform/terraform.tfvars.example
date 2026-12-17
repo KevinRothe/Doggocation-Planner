@@ -1,0 +1,7 @@
+project_id               = "your-gcp-project-id"
+region                   = "europe-west1"
+image_uri                = "europe-west1-docker.pkg.dev/your-gcp-project-id/doggocation/web:v0.1.0"
+gemini_api_key_secret_id = "doggocation-gemini-api-key"
+coordinator_model        = "gemini-3.1-pro-preview"
+research_model           = "gemini-3-flash-preview"
+session_backend          = "sqlite"

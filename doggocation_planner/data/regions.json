@@ -1,0 +1,210 @@
+[
+  {
+    "id": "south-tyrol",
+    "name": "South Tyrol",
+    "country": "Italy",
+    "country_code": "IT",
+    "lat": 46.7341,
+    "lon": 11.2888,
+    "main_towns": [
+      "Merano",
+      "Bolzano",
+      "Bressanone",
+      "Ortisei"
+    ],
+    "summary": "Alpine valleys, sunny high pastures, and many long-established dog-welcoming mountain hotels.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Saslonch_udu_da_Mont_de_Seuc.jpg/500px-Saslonch_udu_da_Mont_de_Seuc.jpg"
+  },
+  {
+    "id": "lake-garda",
+    "name": "Lake Garda",
+    "country": "Italy",
+    "country_code": "IT",
+    "lat": 45.6673,
+    "lon": 10.6889,
+    "main_towns": [
+      "Riva del Garda",
+      "Malcesine",
+      "Limone sul Garda",
+      "Bardolino"
+    ],
+    "summary": "Mediterranean lakefront promenades, olive groves, and dog-friendly lakeside beaches in shoulder seasons.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg/500px-La_Rocca_di_Manerba_del_Garda_con_l%27isola_dei_Conigli.jpg"
+  },
+  {
+    "id": "tyrol",
+    "name": "Tyrol",
+    "country": "Austria",
+    "country_code": "AT",
+    "lat": 47.2537,
+    "lon": 11.6015,
+    "main_towns": [
+      "Seefeld",
+      "Kitzbuehel",
+      "Achenkirch",
+      "Ehrwald"
+    ],
+    "summary": "High-altitude plateaus and lake trails; dogs are common in mountain lodges, with muzzle rules on lifts and transit.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Achensee.jpg/500px-Achensee.jpg"
+  },
+  {
+    "id": "salzburg-region",
+    "name": "Salzburg region",
+    "country": "Austria",
+    "country_code": "AT",
+    "lat": 47.3769,
+    "lon": 13.1999,
+    "main_towns": [
+      "Zell am See",
+      "Saalbach",
+      "Bad Hofgastein",
+      "St. Wolfgang"
+    ],
+    "summary": "Lakes and forested alpine meadows suited to summer swimming and gentle family hikes with dogs.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Zell_am_See.Wiki.jpeg/500px-Zell_am_See.Wiki.jpeg"
+  },
+  {
+    "id": "carinthia",
+    "name": "Carinthia",
+    "country": "Austria",
+    "country_code": "AT",
+    "lat": 46.6249,
+    "lon": 13.8559,
+    "main_towns": [
+      "Villach",
+      "Velden",
+      "Weissensee",
+      "Millstatt"
+    ],
+    "summary": "Warm southern Austrian lakes and quieter pine forests with dedicated dog bathing areas.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Aerial_image_of_W%C3%B6rthersee_%28view_from_the_southeast%29.jpg/500px-Aerial_image_of_W%C3%B6rthersee_%28view_from_the_southeast%29.jpg"
+  },
+  {
+    "id": "bavarian-alps",
+    "name": "Bavarian Alps",
+    "country": "Germany",
+    "country_code": "DE",
+    "lat": 47.5582,
+    "lon": 11.1586,
+    "main_towns": [
+      "Garmisch-Partenkirchen",
+      "Mittenwald",
+      "Tegernsee",
+      "Berchtesgaden"
+    ],
+    "summary": "Easy highway access from southern Germany, forest paths, and relaxed beer-garden hospitality.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Bayerische_Alpen.JPG/500px-Bayerische_Alpen.JPG"
+  },
+  {
+    "id": "engadin",
+    "name": "Engadin",
+    "country": "Switzerland",
+    "country_code": "CH",
+    "lat": 46.4908,
+    "lon": 9.8355,
+    "main_towns": [
+      "St. Moritz",
+      "Pontresina",
+      "Sils Maria",
+      "Scuol"
+    ],
+    "summary": "Wide high valley with cool summer temperatures and broad walking paths alongside glacial lakes.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Engadine.jpg/500px-Engadine.jpg"
+  },
+  {
+    "id": "julian-alps",
+    "name": "Julian Alps",
+    "country": "Slovenia",
+    "country_code": "SI",
+    "lat": 46.3683,
+    "lon": 13.8808,
+    "main_towns": [
+      "Bled",
+      "Bohinj",
+      "Kranjska Gora",
+      "Bovec"
+    ],
+    "summary": "Emerald rivers and quiet alpine valleys; generally less crowded and lower-cost than the central Alps.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Lake_Bled_from_the_Mountain.jpg/500px-Lake_Bled_from_the_Mountain.jpg"
+  },
+  {
+    "id": "slovenian-coast",
+    "name": "Slovenian coast",
+    "country": "Slovenia",
+    "country_code": "SI",
+    "lat": 45.5283,
+    "lon": 13.5681,
+    "main_towns": [
+      "Piran",
+      "Portoroz",
+      "Izola",
+      "Koper"
+    ],
+    "summary": "Short Adriatic coastline with pine-shaded coastal walks and mild spring and autumn weather.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Piran%2C_Slovenia%2C_Viewpoint.jpg/500px-Piran%2C_Slovenia%2C_Viewpoint.jpg"
+  },
+  {
+    "id": "bohemian-switzerland",
+    "name": "Bohemian Switzerland",
+    "country": "Czech Republic",
+    "country_code": "CZ",
+    "lat": 50.8833,
+    "lon": 14.2833,
+    "main_towns": [
+      "Hrensko",
+      "Decin",
+      "Krasna Lipa",
+      "Jetrichovice"
+    ],
+    "summary": "Sandstone gorges and shady woodland trails; national park core zones require dogs on a leash.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Pravcicka_brana_001.jpg/500px-Pravcicka_brana_001.jpg"
+  },
+  {
+    "id": "giant-mountains",
+    "name": "Giant Mountains",
+    "country": "Czech Republic",
+    "country_code": "CZ",
+    "lat": 50.7272,
+    "lon": 15.6114,
+    "main_towns": [
+      "Spindleruv Mlyn",
+      "Pec pod Snezkou",
+      "Harrachov",
+      "Janske Lazne"
+    ],
+    "summary": "Rolling ridge hikes, mountain chalets, and good off-season availability at moderate prices.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Sn%C4%9B%C5%BEka_a_Ob%C5%99%C3%AD_d%C5%AFl.jpg/500px-Sn%C4%9B%C5%BEka_a_Ob%C5%99%C3%AD_d%C5%AFl.jpg"
+  },
+  {
+    "id": "istria",
+    "name": "Istria",
+    "country": "Croatia",
+    "country_code": "HR",
+    "lat": 45.2272,
+    "lon": 13.7386,
+    "main_towns": [
+      "Rovinj",
+      "Porec",
+      "Motovun",
+      "Pula"
+    ],
+    "summary": "Coastal pine forests, inland truffle hills, and marked dog-friendly beaches outside peak heat.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Rovinj%2C_Croatia.jpg/500px-Rovinj%2C_Croatia.jpg"
+  },
+  {
+    "id": "kvarner",
+    "name": "Kvarner",
+    "country": "Croatia",
+    "country_code": "HR",
+    "lat": 45.1744,
+    "lon": 14.5572,
+    "main_towns": [
+      "Opatija",
+      "Crikvenica",
+      "Krk",
+      "Cres"
+    ],
+    "summary": "Long seaside promenades in Opatija and island ferry hops with established dog beaches.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Opatija_Statue.jpg/500px-Opatija_Statue.jpg"
+  }
+]
